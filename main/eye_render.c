@@ -543,10 +543,23 @@ static void bake_mood(int mood)
                 c[j] += c[j] * (fib * r_env[ri] * d->fib_amp);
                 float light = r_ring[ri] * arc * d->arc_gain;
                 if (d->spiral_mode) {
-                    float p = af * 2.0f + t * 4.2f;
-                    p -= floorf(p);
-                    float sp = (p < 0.42f) ? (1.0f - fabsf(p - 0.21f) * 2.0f) : 0.0f;
-                    sp *= d->arc_gain;
+                    /* 4 angular x 2 radial supersample so the spiral does not
+                       alias on the 256-column polar texture */
+                    float sp = 0.0f;
+                    float da = 1.0f / (256.0f * 4.0f), dt = 1.0f / ((RAD_LUT - 1) * 2.0f);
+                    for (int sa = 0; sa < 4; sa++) {
+                        for (int st = 0; st < 2; st++) {
+                            float fa = af + ((float)sa - 1.5f) * da;
+                            float ft = t + ((float)st - 0.5f) * dt;
+                            float p = fa * 2.0f + ft * 4.2f;
+                            p -= floorf(p);
+                            float v = (p < 0.42f) ? 1.0f : 0.0f;
+                            sp += v;
+                        }
+                    }
+                    sp *= 0.125f * d->arc_gain;
+                    float band_soft = 0.45f + 0.55f * sinf(t * (float)M_PI);
+                    sp *= band_soft;
                     float base_glow = 0.10f * (1.0f - smoothf(0.55f, 1.0f, t));
                     light = light > sp ? light : sp;
                     light += base_glow;

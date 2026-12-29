@@ -4,6 +4,11 @@
 单色蓝色眼球固件。不使用 LVGL、不依赖官方 demo，所有画面由
 `main/eye_render.c` 渲染。
 
+![10 种情绪双眼演示](docs/demo.gif)
+
+> 22 秒双眼演示 GIF：按顺序展示全部 10 种情绪（每种约 2.2 秒），情绪之间带有
+> 亮度淡出淡入的眨眼过渡；底部标出当前情绪名称、瞳孔形状与整眼风格。
+
 ## 设计
 
 - 整颗眼球是纯蓝色发光虹膜，没有眼白、眼睑、睫毛、眉毛或粒子。
@@ -99,8 +104,11 @@ emotion_eyes/
 │   └── main.c           主循环（双核渲染）、按键、串口控制
 ├── tools/
 │   ├── preview.c        主机端渲染 10 状态拼图（PPM）
-│   └── preview_gif.c    主机端渲染动画（RAW → GIF）
-└── docs/preview.gif     电脑上渲染的 16 秒动画预览
+│   └── preview_gif.c    主机端渲染动画（RAW → GIF，支持逐情绪演示模式）
+└── docs/
+    ├── demo.gif         10 种情绪双眼演示 GIF（README 主图）
+    ├── emotions.png     10 种情绪静态拼图
+    └── preview.gif      16 秒自动轮播预览
 ```
 
 ## 主机端预览（不需要开发板）
@@ -110,6 +118,7 @@ gcc -O2 -o /tmp/preview tools/preview.c main/eye_render.c main/emotion.c -lm
 /tmp/preview /tmp/preview.ppm
 gcc -O2 -o /tmp/preview_gif tools/preview_gif.c main/eye_render.c main/emotion.c -lm
 /tmp/preview_gif /tmp/anim.raw 16 12 -1
+/tmp/preview_gif /tmp/demo.raw 2.2 10 -2   # 逐情绪演示（每种 2.2 秒）
 ```
 
 渲染器是纯 C、无 ESP-IDF 依赖，主机和设备共用同一份 `eye_render.c` / `emotion.c`。
