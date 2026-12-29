@@ -34,7 +34,7 @@
 
 板子通过 USB-Serial/JTAG 提供一个面向外用程序的精简文本协议。外部只负责
 **切换表情、调整亮度、查询状态**，每条命令都有 `OK` 或 `ERR` 回应；
-视线、瞳孔、眼睑、眨眼等全部由每种表情内部自动管理。
+视线、瞳孔形状、眨眼、光效等全部由每种表情内部自动管理。
 
 - 端口：`/dev/ttyACM0`（Windows 下为 `COMx`，macOS 为 `/dev/cu.usbmodem*`）
 - 参数：**115200 8N1**，无流控
@@ -49,7 +49,7 @@
 | `PING` | 连通性检测（协议心跳） | `OK PONG` |
 | `VER` | 查询协议/固件版本 | `OK VER 1 PROTO 1 EYES 10` |
 | `HELP` 或 `?` | 打印命令列表 | `OK HELP PING|VER|STATE|...` |
-| `STATE` 或 `S` | 查询当前表情、亮度、自动轮播和帧率 | `OK STATE EMO=0 NAME=NEUTRAL AUTO=1 BL=70 FPS=17.0` |
+| `STATE` 或 `S` | 查询当前表情、亮度、自动轮播和帧率 | `OK STATE EMO=0 NAME=NEUTRAL AUTO=1 BL=70 FPS=19.5` |
 | `EMO <0-9\|名称>` | 切到指定表情并关闭自动轮播 | `OK EMO 3 EXCITED` |
 | `NEXT` | 切到下一个表情 | `OK EMO 4 SURPRISED` |
 | `AUTO [0\|1]` | 查询/开关自动轮播 | `OK AUTO 1` |
@@ -70,7 +70,7 @@ def cmd(text):
     s.write((text + '\n').encode())
     return s.readline().decode().strip()
 
-print(cmd('STATE'))       # OK STATE EMO=0 NAME=NEUTRAL AUTO=1 BL=70 FPS=17.0
+print(cmd('STATE'))       # OK STATE EMO=0 NAME=NEUTRAL AUTO=1 BL=70 FPS=19.5
 print(cmd('EMO 3'))       # OK EMO 3 EXCITED
 print(cmd('BL 60'))       # OK BL 60
 ```

@@ -7,7 +7,7 @@
  * Minimal line protocol for the eyes.
  *
  * External control surface: emotion switching, brightness, state query and
- * command replies only.  Everything else (gaze, pupil, lids, blinking) is
+ * command replies only.  Everything else (gaze, pupil shape, blinking, light) is
  * owned by the expression engine for each emotion.
  *
  * USB-Serial/JTAG 115200 8N1, one command per line terminated by '\n'
