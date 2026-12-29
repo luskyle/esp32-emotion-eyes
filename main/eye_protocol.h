@@ -10,6 +10,9 @@
  * command replies only.  Everything else (gaze, pupil shape, blinking, light) is
  * owned by the expression engine for each emotion.
  *
+ * License: MIT Non-Commercial (MIT-NC), see LICENSE at the project root.
+ * The protocol definition below is covered by the same license.
+ *
  * USB-Serial/JTAG 115200 8N1, one command per line terminated by '\n'
  * ('\r' is ignored), one response line per command:
  *     OK ...        command accepted
