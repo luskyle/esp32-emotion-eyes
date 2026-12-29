@@ -37,7 +37,7 @@
 
 ## 串口控制协议
 
-协议定义与实现随项目采用 MIT Non-Commercial（MIT-NC）许可。
+协议定义与实现随项目采用 MIT + NO CLAUDE（MITNC-1.0）许可。
 
 板子通过 USB-Serial/JTAG 提供一个面向外用程序的精简文本协议。外部只负责
 **切换表情、调整亮度、查询状态**，每条命令都有 `OK` 或 `ERR` 回应；
@@ -155,4 +155,4 @@ idf.py -p /dev/ttyACM0 flash
 
 ## License
 
-MIT Non-Commercial License (MIT-NC). See [LICENSE](LICENSE).
+MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](LICENSE).

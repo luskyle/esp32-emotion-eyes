@@ -1,7 +1,7 @@
 /*
  * Eyes serial control protocol (portable C, no ESP-IDF dependency).
  *
- * License: MIT Non-Commercial (MIT-NC), see LICENSE at the project root.
+ * License: MIT + NO CLAUDE (MITNC-1.0), see LICENSE at the project root.
  * Deliberately small: emotion switching, brightness, state query and replies.
  * Eye parameters stay internal to the emotion engine.
  */
