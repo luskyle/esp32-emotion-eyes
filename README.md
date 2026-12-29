@@ -150,3 +150,7 @@ idf.py -p /dev/ttyACM0 flash
 | LCD1 CS / DC / RST / BL | 47 / 45 / 48 / 46 |
 | LCD2 CS / RST / BL | 38 / 8 / 39 |
 | BOOT 按键 | 0 |
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
