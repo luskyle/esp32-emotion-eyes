@@ -153,4 +153,4 @@ idf.py -p /dev/ttyACM0 flash
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT Non-Commercial License (MIT-NC). See [LICENSE](LICENSE).
